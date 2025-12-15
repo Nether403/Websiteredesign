@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackStudio: AI-Augmented Planning and Development Support</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .wireframe-box {
+            background-image: repeating-linear-gradient(45deg, #f3f4f6 25%, transparent 25%, transparent 75%, #f3f4f6 75%, #f3f4f6), repeating-linear-gradient(45deg, #f3f4f6 25%, #fff 25%, #fff 75%, #f3f4f6 75%, #f3f4f6);
+            background-position: 0 0, 10px 10px;
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+    <!-- NAVIGATION -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo Area -->
+                <div class="flex-shrink-0 flex items-center">
+                    <div class="h-10 w-10 bg-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                        <span class="text-white font-bold text-xl">S</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl tracking-tight text-slate-900">StackStudio</span>
+                        <span class="text-[10px] uppercase tracking-wider text-slate-500 font-semibold">Intelligent Support Platform</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#home" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Home</a>
+                    
+                    <!-- Dropdown Trigger Wireframe -->
+                    <div class="relative group">
+                        <button class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors flex items-center gap-1">
+                            Tools (The Suite)
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </button>
+                        <!-- Dropdown Content (Visual representation) -->
+                        <div class="absolute left-0 mt-2 w-64 bg-white border border-slate-100 shadow-xl rounded-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none group-hover:pointer-events-auto p-2 hidden group-hover:block">
+                            <a href="#unbuilt" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded">Unbuilt <span class="text-xs text-slate-400 ml-1">(Discovery)</span></a>
+                            <a href="#stackfast" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded">StackFast <span class="text-xs text-slate-400 ml-1">(Planning)</span></a>
+                            <a href="#reporadar" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded">RepoRadar <span class="text-xs text-slate-400 ml-1">(Evaluation)</span></a>
+                            <a href="#ventureclone" class="block px-4 py-2 text-sm text-slate-700 hover:bg-slate-50 rounded">VentureClone AI <span class="text-xs text-slate-400 ml-1">(Strategy)</span></a>
+                        </div>
+                    </div>
+
+                    <a href="#journey" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">How It Works (The Journey)</a>
+                    <a href="#pricing" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">Pricing</a>
+                    <a href="#faq" class="text-sm font-medium text-slate-600 hover:text-indigo-600 transition-colors">FAQ</a>
+                </div>
+
+                <!-- Auth Actions -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" class="text-sm font-medium text-slate-600 hover:text-indigo-600">Log In</a>
+                    <a href="#" class="px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 rounded-full hover:bg-indigo-700 transition-colors shadow-sm">
+                        Get Started
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-slate-500 hover:text-indigo-600 p-2">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header id="home" class="relative overflow-hidden pt-20 pb-28 lg:pt-32 lg:pb-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            
+            <!-- Strategic Tagline -->
+            <div class="inline-flex items-center rounded-full px-4 py-1.5 bg-indigo-50 border border-indigo-100 text-indigo-700 font-medium text-xs mb-8">
+                <span class="flex h-2 w-2 rounded-full bg-indigo-600 mr-2"></span>
+                StackStudio: Your Intelligent Partner for Planning and Building Smarter
+            </div>
+
+            <!-- H1 Headline -->
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900 mb-8 leading-tight">
+                Plan Smarter, <br class="hidden md:block" />
+                <span class="text-indigo-600">Build Faster.</span>
+            </h1>
+
+            <!-- Subheadline / Value Prop -->
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-600 leading-relaxed mb-10">
+                From idea validation to product launch, StackStudio provides the 
+                <span class="font-semibold text-slate-800">AI-augmented guidance</span> 
+                you need to create impactful solutions with confidence. Stop guessing and start executing with a verified blueprint.
+            </p>
+
+            <!-- Primary CTAs -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-white bg-indigo-600 rounded-full hover:bg-indigo-700 shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                    Start Building Smarter Today – Free
+                </a>
+                <a href="#journey" class="w-full sm:w-auto px-8 py-4 text-base font-semibold text-slate-700 bg-white border border-slate-200 rounded-full hover:bg-slate-50 hover:border-slate-300 transition-all flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    See The Workflow
+                </a>
+            </div>
+
+            <!-- Social Proof Wireframe -->
+            <div class="mt-16 pt-8 border-t border-slate-100">
+                <p class="text-sm text-slate-400 font-medium mb-4">POWERING THE NEXT GENERATION OF INNOVATORS</p>
+                <div class="flex justify-center gap-8 opacity-50 grayscale">
+                    <div class="h-8 w-24 bg-slate-200 rounded animate-pulse"></div>
+                    <div class="h-8 w-24 bg-slate-200 rounded animate-pulse"></div>
+                    <div class="h-8 w-24 bg-slate-200 rounded animate-pulse"></div>
+                    <div class="h-8 w-24 bg-slate-200 rounded animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CORE VALUE PILLARS -->
+    <section class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Pillar 1 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center mb-6 text-blue-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Streamlined Planning</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Simplify the process of turning ideas into actionable plans. Ensure your projects are grounded in real-world demand before you write a single line of code.
+                    </p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-6 text-indigo-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Optimized Development</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Design and validate your tech stack upfront. Guarantee compatibility and mitigate technical debt with AI-verified architecture blueprints.
+                    </p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-slate-100">
+                    <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mb-6 text-purple-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">AI-Driven Foresight</h3>
+                    <p class="text-slate-600 leading-relaxed">
+                        Replace guesswork with strategic insights. Leverage cutting-edge AI for gap analysis, compatibility scoring, and repository intelligence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE UNIFIED JOURNEY (How It Works) -->
+    <section id="journey" class="py-24 relative overflow-hidden">
+        <div class="absolute inset-0 wireframe-box opacity-30 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">The Innovation-to-Execution Pipeline</h2>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    A frictionless workflow connecting every step of your journey. Data and context flow seamlessly from one tool to the next.
+                </p>
+            </div>
+
+            <!-- Workflow Visual -->
+            <div class="relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden lg:block absolute top-1/2 left-0 w-full h-1 bg-slate-200 -z-10 -mt-8"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+                    
+                    <!-- Step 1 -->
+                    <div class="relative group">
+                        <div class="bg-white p-6 rounded-xl border-2 border-slate-200 hover:border-indigo-500 transition-colors shadow-sm text-center h-full">
+                            <div class="w-12 h-12 mx-auto bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">1</div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">Discover</h4>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-3">Unbuilt</p>
+                            <p class="text-sm text-slate-600">Identify market gaps & generate a 4-phase action plan.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="relative group">
+                        <div class="bg-white p-6 rounded-xl border-2 border-slate-200 hover:border-indigo-500 transition-colors shadow-sm text-center h-full">
+                            <div class="w-12 h-12 mx-auto bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">2</div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">Plan</h4>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-3">StackFast</p>
+                            <p class="text-sm text-slate-600">Design optimal tech stacks & generate architectural blueprints.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="relative group">
+                        <div class="bg-white p-6 rounded-xl border-2 border-slate-200 hover:border-indigo-500 transition-colors shadow-sm text-center h-full">
+                            <div class="w-12 h-12 mx-auto bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">3</div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">Evaluate</h4>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-3">RepoRadar</p>
+                            <p class="text-sm text-slate-600">Vet open-source dependencies for health & security risks.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="relative group">
+                        <div class="bg-white p-6 rounded-xl border-2 border-slate-200 hover:border-indigo-500 transition-colors shadow-sm text-center h-full">
+                            <div class="w-12 h-12 mx-auto bg-slate-900 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">4</div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">Strategize</h4>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-3">VentureClone AI</p>
+                            <p class="text-sm text-slate-600">Analyze competitors & create a 7-day execution roadmap.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="relative group">
+                        <div class="bg-white p-6 rounded-xl border-2 border-slate-200 hover:border-indigo-500 transition-colors shadow-sm text-center h-full">
+                            <div class="w-12 h-12 mx-auto bg-green-600 text-white rounded-full flex items-center justify-center text-lg font-bold mb-4 shadow-md group-hover:scale-110 transition-transform">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 mb-1">Execute</h4>
+                            <p class="text-xs font-semibold text-indigo-600 uppercase tracking-wide mb-3">NeoCore / GitShip</p>
+                            <p class="text-sm text-slate-600">Build with AI-assisted backend & deploy with confidence.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLS (The Suite) -->
+    <section class="py-24 bg-slate-50 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">The Intelligent Suite</h2>
+                <p class="text-lg text-slate-600">Powerful individually. Unstoppable together.</p>
+            </div>
+
+            <div class="space-y-24">
+                
+                <!-- Tool 1: Unbuilt -->
+                <div id="unbuilt" class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="w-full lg:w-1/2">
+                        <div class="bg-gradient-to-br from-slate-200 to-slate-100 rounded-2xl aspect-video flex items-center justify-center shadow-inner">
+                            <span class="text-slate-400 font-bold text-2xl tracking-widest">UNBUILT INTERFACE PREVIEW</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-xs font-bold mb-4">DISCOVERY PHASE</div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">Unbuilt: AI-Powered Opportunity Finder</h3>
+                        <p class="text-slate-600 mb-6 text-lg">
+                            Don't just guess what to build. Unbuilt uses AI to scan market trends and identify untapped opportunities ("white space"). It generates a feasibility score and a comprehensive 4-phase action plan to move you from spark to strategy.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Market Gap Analysis
+                            </li>
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Feasibility Scoring
+                            </li>
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                4-Phase Development Roadmap
+                            </li>
+                        </ul>
+                        <a href="#" class="text-indigo-600 font-semibold hover:text-indigo-800 flex items-center">
+                            Discover Your Idea <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tool 2: StackFast -->
+                <div id="stackfast" class="flex flex-col lg:flex-row-reverse items-center gap-12">
+                    <div class="w-full lg:w-1/2">
+                        <div class="bg-gradient-to-br from-slate-200 to-slate-100 rounded-2xl aspect-video flex items-center justify-center shadow-inner">
+                            <span class="text-slate-400 font-bold text-2xl tracking-widest">STACKFAST BLUEPRINT PREVIEW</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold mb-4">PLANNING PHASE</div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">StackFast: Intelligent Tech Stack Builder</h3>
+                        <p class="text-slate-600 mb-6 text-lg">
+                            Design your architecture with confidence. StackFast analyzes tool compatibility and generates an AI Blueprint tailored to your project. It's like having a CTO validate your stack before you write a single line of code.
+                        </p>
+                        <ul class="space-y-3 mb-8">
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Automated Compatibility Checks
+                            </li>
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                AI-Generated Project Blueprints
+                            </li>
+                            <li class="flex items-center text-slate-700">
+                                <svg class="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                Frictionless Handoff to Development
+                            </li>
+                        </ul>
+                        <a href="#" class="text-indigo-600 font-semibold hover:text-indigo-800 flex items-center">
+                            Generate My Blueprint <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tool 3: RepoRadar -->
+                <div id="reporadar" class="flex flex-col lg:flex-row items-center gap-12">
+                    <div class="w-full lg:w-1/2">
+                        <div class="bg-gradient-to-br from-slate-200 to-slate-100 rounded-2xl aspect-video flex items-center justify-center shadow-inner">
+                            <span class="text-slate-400 font-bold text-2xl tracking-widest">REPORADAR DASHBOARD PREVIEW</span>
+                        </div>
+                    </div>
+                    <div class="w-full lg:w-1/2">
+                        <div class="inline-block px-3 py-1 bg-orange-100 text-orange-700 rounded-full text-xs font-bold mb-4">EVALUATION PHASE</div>
+                        <h3 class="text-3xl font-bold text-slate-900 mb-4">RepoRadar: Repository Intelligence</h3>
+                        <p class="text-slate-600 mb-6 text-lg">
+                            Build on solid foundations. Paste any GitHub URL to get an instant AI report on the repository's health, velocity, risk, and security. Avoid abandonware and technical debt before you integrate.
+                        </p>
+                        <div class="bg-white border border-slate-200 rounded-lg p-2 flex gap-2 mb-6 shadow-sm">
+                            <input type="text" placeholder="Paste a GitHub repo URL..." class="flex-1 px-4 py-2 bg-transparent outline-none text-sm">
+                            <button class="bg-slate-900 text-white px-4 py-2 rounded text-sm font-medium hover:bg-slate-800">Analyze</button>
+                        </div>
+                        <a href="#" class="text-indigo-600 font-semibold hover:text-indigo-800 flex items-center">
+                            See Sample Report <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="faq" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl font-bold text-slate-900 mb-4">Frequently Asked Questions</h2>
+                <p class="text-slate-600">Understanding our shift from "Ecosystem" to "Intelligent Platform"</p>
+            </div>
+
+            <div class="space-y-6">
+                <!-- FAQ Item -->
+                <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">What is StackStudio’s core mission now?</h4>
+                    <p class="text-slate-600">
+                        StackStudio is now positioned as your <strong>Intelligent Support Platform</strong> for planning and development. Our mission is to reduce the friction between ideation, planning, execution, and growth by connecting every step of the journey through AI-augmented tools.
+                    </p>
+                </div>
+
+                <!-- FAQ Item -->
+                <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">How is StackStudio different from a traditional "developer ecosystem"?</h4>
+                    <p class="text-slate-600">
+                        Traditional ecosystems primarily focus on coding environments or deployment. StackStudio differentiates itself by focusing on the crucial <strong>pre-development phases</strong>: AI-powered planning, validation, and architectural guidance. We provide the verified blueprint <em>before</em> you start building.
+                    </p>
+                </div>
+
+                <!-- FAQ Item -->
+                <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Do I need to use all the tools, or can I pick just one?</h4>
+                    <p class="text-slate-600">
+                        You are free to use any StackStudio application individually (Unbuilt, StackFast, RepoRadar, VentureClone AI). However, the greatest value comes from the <strong>seamless integration</strong> where data and outputs flow effortlessly from one tool to the next, accelerating the end-to-end innovation pipeline.
+                    </p>
+                </div>
+
+                <!-- FAQ Item -->
+                <div class="border border-slate-200 rounded-lg p-6 hover:shadow-md transition-shadow">
+                    <h4 class="text-lg font-bold text-slate-900 mb-2">Who is StackStudio for? Do I need to be an expert developer?</h4>
+                    <p class="text-slate-600">
+                        StackStudio is built for <strong>builders of all stripes</strong>—including startup founders, product managers, and innovation teams. Tools like Unbuilt and StackFast are designed to be approachable for beginners who need guidance, while the underlying technical support is powerful enough for seasoned engineers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA FOOTER -->
+    <section class="py-20 bg-slate-900 text-white text-center">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Turn Your Idea Into Reality?</h2>
+            <p class="text-slate-300 text-lg mb-10 max-w-2xl mx-auto">
+                Join thousands of creators using StackStudio to plan smarter and build faster. The tools are ready. The blueprint is waiting.
+            </p>
+            <a href="#" class="inline-block px-8 py-4 text-base font-bold text-slate-900 bg-white rounded-full hover:bg-indigo-50 transition-colors transform hover:scale-105">
+                Start Building Smarter – Get Started for Free
+            </a>
+            <p class="mt-6 text-sm text-slate-500">No credit card required for free tier.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-4 md:mb-0">
+                <span class="font-bold text-xl tracking-tight text-slate-900">StackStudio</span>
+                <p class="text-sm text-slate-500 mt-1">© 2025 StackStudio. All rights reserved.</p>
+            </div>
+            <div class="flex space-x-6">
+                <a href="#" class="text-slate-500 hover:text-indigo-600">Privacy Policy</a>
+                <a href="#" class="text-slate-500 hover:text-indigo-600">Terms of Service</a>
+                <a href="#" class="text-slate-500 hover:text-indigo-600">Contact Support</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
